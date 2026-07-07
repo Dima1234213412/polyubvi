@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>По Любви | Кофейня</title>
+    <style>
+        :root {
+            --bg-color: #f7f3ed;
+            --card-bg: #ffffff;
+            --primary-color: #5c3a21;
+            --text-muted: #8c7662;
+            --border-color: #e3dac9;
+            --accent-color: #a98467;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Шапка в стиле обложки */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .header-frame {
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid var(--primary-color);
+            outline: 1px solid var(--primary-color);
+            outline-offset: 4px;
+            padding: 40px 20px;
+            border-radius: 4px;
+            background-color: #FAF6F0;
+        }
+
+        .logo-title {
+            font-size: 1.8rem;
+            font-style: italic;
+            font-family: Georgia, serif;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin: 10px 0;
+            font-family: Georgia, serif;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            max-width: 450px;
+            margin: 0 auto;
+            font-family: Georgia, serif;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        /* Навигация по категориям */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(247, 243, 237, 0.95);
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            background-color: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Сетка Меню */
+        .menu-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(92, 58, 33, 0.05);
+            border: 1px solid var(--border-color);
+            scroll-margin-top: 80px;
+        }
+
+        .category-title {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+align-items: baseline;
+        }
+
+        .category-volume {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: normal;
+            font-family: sans-serif;
+        }
+
+        /* Элементы меню */
+        .menu-item {
+            margin-bottom: 14px;
+        }
+
+        .item-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .item-name {
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dashed var(--border-color);
+            position: relative;
+            top: -4px;
+        }
+
+        .item-price {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .item-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-style: italic;
+        }
+
+        /* Многообъемные позиции (Классика) */
+        .multi-volume-header {
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-right: 5px;
+        }
+        .multi-volume-header span { width: 45px; text-align: right; }
+
+        .item-multi-prices {
+            display: flex;
+            gap: 25px;
+        }
+        .item-multi-prices span {
+            width: 45px;
+            text-align: right;
+            font-weight: 600;
+        }
+        .item-multi-prices span.empty {
+            color: transparent;
+        }
+
+        /* Секция Дополнительно */
+        .addon-section {
+            grid-column: 1 / -1;
+            background: #f0eae1;
+            border: 1px dashed var(--accent-color);
+        }
+        .addon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.5rem; }
+            .header-frame { padding: 25px 15px; }
+            .menu-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-frame">
+            <div class="logo-title">По любви</div>
+            <h1 class="main-title">МЕНЮ</h1>
+            <div class="subtitle">• написанное сердцем •</div>
+            <p class="slogan">Кофейня, где признаются в любви не словами, а чашкой кофе</p>
+        </div>
+    </header>
+
+    <nav id="nav-bar">
+        <a href="#classic">Классика</a>
+        <a href="#author-coffee">Авторский кофе</a>
+        <a href="#cold-coffee">Холодный кофе</a>
+        <a href="#lemonades">Лимонады</a>
+        <a href="#smoothies">Смузи & Коктейли</a>
+        <a href="#tea">Чай</a>
+        <a href="#matcha">Матча</a>
+    </nav>
+
+    <div class="menu-container">
+
+        <!-- КЛАССИКА -->
+        <div class="category-card" id="classic">
+            <h2 class="category-title">Классика</h2>
+            <div class="multi-volume-header">
+                <span>200мл</span>
+                <span>300мл</span>
+                <span>400мл</span>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Эспрессо (40мл)</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span>140</span><span class="empty">-</span><span class="empty">-</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Американо</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span>190</span><span>230</span><span>270</span></div>
+                </div>
+            </div>
+<div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Капучино</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span>220</span><span>270</span><span>320</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Латте</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span class="empty">-</span><span>270</span><span>320</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Раф классический</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span class="empty">-</span><span>330</span><span>370</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Флэт Уайт (250мл)</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span>250</span><span class="empty">-</span><span class="empty">-</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">V60 (300мл)</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span class="empty">-</span><span>330</span><span class="empty">-</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main">
+                    <span class="item-name">Какао</span>
+                    <div class="item-dots"></div>
+                    <div class="item-multi-prices"><span class="empty">-</span><span>260</span><span>300</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- АВТОРСКИЕ НАПИТКИ -->
+        <div class="category-card" id="author-coffee">
+            <h2 class="category-title">Авторские <span class="category-volume">400мл</span></h2>
+            
+            <div class="menu-item"><div class="item-main"><span class="item-name">Латте халва</span><div class="item-dots"></div><span class="item-price">360 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Латте арахисовое печенье</span><div class="item-dots"></div><span class="item-price">380 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Латте фисташка</span><div class="item-dots"></div><span class="item-price">420 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Раф соленый арахис</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Раф грильяж</span><div class="item-dots"></div><span class="item-price">420 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Раф шоколадно-мятная крошка</span><div class="item-dots"></div><span class="item-price">390 ₽</span></div></div>
+        </div>
+
+        <!-- ХОЛОДНЫЙ КОФЕ -->
+        <div class="category-card" id="cold-coffee">
+            <h2 class="category-title">Холодный кофе <span class="category-volume">450мл</span></h2>
+            
+            <div class="menu-item"><div class="item-main"><span class="item-name">Бамбл на соке (апельсин / вишня)</span><div class="item-dots"></div><span class="item-price">330 ₽</span></div></div>
+<div class="menu-item"><div class="item-main"><span class="item-name">Бамбл на апельсиновом фреше</span><div class="item-dots"></div><span class="item-price">480 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Айс латте</span><div class="item-dots"></div><span class="item-price">330 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Айс раф</span><div class="item-dots"></div><span class="item-price">380 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Эспрессо тоник</span><div class="item-dots"></div><span class="item-price">330 ₽</span></div></div>
+        </div>
+
+        <!-- ЛИМОНАДЫ & ФРЕШ -->
+        <div class="category-card" id="lemonades">
+            <h2 class="category-title">Лимонады <span class="category-volume">450мл</span></h2>
+            
+            <div class="menu-item"><div class="item-main"><span class="item-name">Манго-маракуйя</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Клубника-персик</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Малина-мята</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Смородина-ваниль</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Базилик - лимон</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            
+            <h3 class="category-title" style="margin-top: 20px; font-size: 1.3rem;">Фреш <span class="category-volume">200мл / 400мл</span></h3>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Апельсин</span><div class="item-dots"></div><span class="item-price">300 / 450 ₽</span></div></div>
+        </div>
+
+        <!-- СМУЗИ & КОКТЕЙЛИ -->
+        <div class="category-card" id="smoothies">
+            <h2 class="category-title">Смузи <span class="category-volume">400мл</span></h2>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Банан-клубника</span><div class="item-dots"></div><span class="item-price">450 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Ягодный</span><div class="item-dots"></div><span class="item-price">450 ₽</span></div></div>
+
+            <h3 class="category-title" style="margin-top:25px; font-size: 1.3rem;">Молочные коктейли <span class="category-volume">400мл</span></h3>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Ванильный / Клубничный / Шоколадный</span><div class="item-dots"></div><span class="item-price">330 ₽</span></div>
+            </div>
+        </div>
+
+        <!-- ЧАЙ -->
+        <div class="category-card" id="tea">
+            <h2 class="category-title">Чай листовой <span class="category-volume">400мл | 200 ₽</span></h2>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.95rem; margin-bottom: 20px;">
+                <div>• Эрл Грей</div><div>• Жасминовый</div>
+                <div>• Сладкий грейпфрут</div><div>• Те Гуань Инь</div>
+                <div>• Черный со смородиной</div><div>• Улун миндальный с персиком</div>
+                <div>• Молочный улун</div><div>• Ройбуш</div>
+                <div style="grid-column: 1/-1">• Гречишный чай</div>
+            </div>
+
+            <h3 class="category-title" style="font-size: 1.3rem;">Авторский чай <span class="category-volume">400мл / 450мл</span></h3>
+            <div class="menu-item">
+<div class="item-main"><span class="item-name">Пряная облепиха с грушей (400мл)</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Тропический улун (манго, маракуйя, мята)</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Малина-Жасмин (с цитрусовым профилем)</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Черная смородина (бергамот, ваниль)</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Клубника-Базилик (450мл)</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Черная смородина улун (450мл)</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-main"><span class="item-name">Анчан тропический хамелеон (450мл)</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div>
+            </div>
+        </div>
+
+        <!-- МАТЧА -->
+        <div class="category-card" id="matcha">
+            <h2 class="category-title">Горячая Матча <span class="category-volume">400мл</span></h2>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Классическая</span><div class="item-dots"></div><span class="item-price">330 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Матча ваниль</span><div class="item-dots"></div><span class="item-price">350 ₽</span></div></div>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Спаниш матча латте</span><div class="item-dots"></div><span class="item-price">370 ₽</span></div></div>
+
+            <h3 class="category-title" style="margin-top:20px; font-size: 1.3rem;">Холодная Матча <span class="category-volume">450мл</span></h3>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Айс матча (Клубника / Манго / Персик)</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div></div>
+
+            <h3 class="category-title" style="margin-top:20px; font-size: 1.3rem;">Матча Рефрешер <span class="category-volume">450мл</span></h3>
+            <div class="menu-item"><div class="item-main"><span class="item-name">Тоник матча (Клубника / Манго / Персик)</span><div class="item-dots"></div><span class="item-price">400 ₽</span></div></div>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНО -->
+        <div class="category-card addon-section">
+            <h2 class="category-title" style="border-bottom-color: var(--primary-color)">Дополнительно</h2>
+            <div class="addon-grid">
+                <div>
+                    <strong style="display:block; margin-bottom:5px;">Молоко:</strong>
+                    <div class="menu-item"><div class="item-main"><span class="item-name">Альтернативное (Кокос/Миндаль/Банан)</span><div class="item-dots"></div><span class="item-price">70 ₽</span></div></div>
+                    <div class="menu-item"><div class="item-main"><span class="item-name">Безлактозное молоко</span><div class="item-dots"></div><span class="item-price">50 ₽</span></div></div>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:5px;">Добавки:</strong>
+<div class="menu-item"><div class="item-main"><span class="item-name">Сироп в ассортименте</span><div class="item-dots"></div><span class="item-price">40 ₽</span></div></div>
+                    <div class="menu-item"><div class="item-main"><span class="item-name">Дополнительный шот эспрессо</span><div class="item-dots"></div><span class="item-price">50 ₽</span></div></div>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:5px;">К чаю (+30 ₽):</strong>
+                    <span class="item-subtext">Ромашка / Липа / Мята / Мед</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Подсветка активной категории в меню навигации при скролле
+        const sections = document.querySelectorAll('.category-card');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
